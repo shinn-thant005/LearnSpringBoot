@@ -119,13 +119,3 @@ flowchart LR
 |**Spelling Errors**|Father's name listed as _U Kyaw_ in Household `#101` vs. _U Kyaw Gyi_ / typo in Household `#205`.|Low (Typo Warning)|
 |**Data Mismatch**|Person's Date of Birth is `1990-05-12` in one document and `1992-05-12` in another.|Medium (Conflict)|
 |**Possible Fraud**|Same NRC number linked to two different sets of parents, or impossible age gap (e.g., parent younger than child).|High (Fraud Alert)|
-
-## 5. Recommended Next Steps for Development
-
-1. **Define the Data Schema:** Agree on the exact fields extracted from each household list (`Serial No.`, `NRC`, `Name`, `Relation`, `DOB`, `Profession`, `Origin/City`).
-    
-2. **Graph Structure:** Choose a lightweight graph layer (e.g., Neo4j or NetworkX for prototyping) to handle 1-degree and 2-degree traversals cleanly.
-    
-3. **Local AI Prompt Pipeline:** Build a structured output template so the Local AI always returns clean JSON (e.g., `{"action": "verify", "target": "NRC", "degree": 2, "display_field": "profession"}`).
-    
-4. **Diagram Renderer:** Render the returned JSON graph directly into the UI using a tool like Mermaid.js, React Flow, or D3.js.
